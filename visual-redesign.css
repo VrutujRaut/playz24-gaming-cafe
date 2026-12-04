@@ -1,0 +1,350 @@
+/* Playz24 visual refresh: cinematic, considered, and mobile-first. */
+:root {
+  --ink: #070d14;
+  --ink-2: #0a1721;
+  --surface: #0e1d28;
+  --surface-2: #132733;
+  --cyan: #28dce4;
+  --yellow: #f8d808;
+  --white: #f4f7f6;
+  --muted: #a6b5bd;
+  --line: rgba(143, 192, 204, .18);
+  --page: 1280px;
+  --font-display: "Chakra Petch", "Source Sans 3", sans-serif;
+}
+
+html { scroll-padding-top: 84px; }
+body {
+  background:
+    radial-gradient(ellipse at 76% 16%, rgba(28, 108, 126, .13), transparent 34rem),
+    var(--ink);
+  color: var(--white);
+}
+::selection { color: var(--ink); background: var(--cyan); }
+:focus-visible { outline: 3px solid var(--yellow); outline-offset: 4px; }
+
+.site-header {
+  height: 82px;
+  padding-inline: max(5vw, 24px);
+  border-bottom: 1px solid var(--line);
+  background: rgba(7, 13, 20, .9);
+  backdrop-filter: blur(18px);
+}
+.brand { min-width: 250px; gap: 11px; }
+.brand-logo { width: 48px; height: 48px; border-color: rgba(248, 216, 8, .68); }
+.brand-word strong { font: 400 28px/.95 "Russo One", sans-serif; letter-spacing: 0; }
+.brand-word small { color: #b7c7ce; font: 700 9px/1 "Chakra Petch", sans-serif; letter-spacing: .26em; }
+.header-place { border-left-color: var(--line); font-size: 16px; color: #d9e2e5; }
+.header-place svg { width: 20px; }
+.site-nav { gap: clamp(18px, 2.5vw, 36px); }
+.site-nav a { color: #dce4e6; font-size: 15px; font-weight: 600; }
+.site-nav a::after { bottom: 21px; height: 2px; background: var(--yellow); }
+
+.hero {
+  min-height: 0;
+  padding: 58px max(5vw, 24px) 34px;
+  overflow: hidden;
+  background: var(--ink);
+}
+.hero-art, .hero-shade { height: min(820px, 66vw); bottom: auto; }
+.hero-art { object-position: 70% 53%; }
+.hero-shade {
+  background:
+    linear-gradient(90deg, rgba(7, 13, 20, .99) 0%, rgba(7, 13, 20, .94) 36%, rgba(7, 13, 20, .58) 69%, rgba(7, 13, 20, .18) 100%),
+    linear-gradient(0deg, var(--ink) 0%, transparent 40%);
+}
+.hero-content {
+  display: grid;
+  grid-template-columns: minmax(0, .92fr) minmax(460px, .88fr);
+  grid-template-rows: auto auto auto auto auto;
+  align-items: start;
+  gap: 0 7%;
+  max-width: 1280px;
+  text-align: left;
+}
+.hero h1 {
+  grid-column: 1;
+  grid-row: 1;
+  max-width: 620px;
+  margin: 30px 0 0;
+  color: #f7f8f5;
+  font: 700 clamp(52px, 6.15vw, 86px)/.94 "Chakra Petch", sans-serif;
+  letter-spacing: -.055em;
+  text-transform: none;
+  text-wrap: balance;
+  text-shadow: 0 4px 36px rgba(0, 0, 0, .32);
+}
+.hero h1::before {
+  content: "THE BOISAR GAMING LOUNGE";
+  display: block;
+  margin-bottom: 24px;
+  color: var(--cyan);
+  font: 700 12px/1.2 "Chakra Petch", sans-serif;
+  letter-spacing: .18em;
+}
+.hero-intro {
+  grid-column: 1;
+  grid-row: 2;
+  max-width: 500px;
+  margin: 18px 0 0;
+  color: #c1ccd0;
+  font-size: clamp(17px, 1.55vw, 20px);
+  line-height: 1.55;
+  text-shadow: none;
+}
+.hero-intro strong { color: var(--cyan); }
+.booking-layout { display: contents; }
+.booking-panel {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  margin-top: 4px;
+  padding: 25px 27px 23px;
+  border: 1px solid rgba(166, 205, 211, .14);
+  border-radius: 20px;
+  background: rgba(12, 27, 38, .94);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, .34), inset 0 1px rgba(255,255,255,.045);
+  backdrop-filter: blur(16px);
+}
+.panel-heading { justify-content: flex-start; gap: 10px; margin-bottom: 7px; }
+.panel-heading h2 { font-size: 26px; letter-spacing: -.03em; text-transform: none; }
+.line-icon { width: 27px; height: 27px; color: var(--cyan); }
+.panel-copy { margin-bottom: 19px; color: var(--muted); font-size: 14px; line-height: 1.45; }
+.booking-panel form { gap: 8px; }
+.booking-panel label { margin-top: 6px; color: #aabac0; font: 700 11px/1.3 "Chakra Petch", sans-serif; letter-spacing: .07em; text-transform: uppercase; }
+.booking-panel select, .booking-panel input {
+  height: 47px;
+  border: 1px solid rgba(150, 187, 199, .17);
+  border-radius: 10px;
+  background-color: #142733;
+  color: var(--white);
+  font-size: 15px;
+}
+.booking-panel select:hover, .booking-panel input:hover { border-color: rgba(40, 220, 228, .48); }
+.booking-panel .field-row { gap: 12px; }
+.booking-panel .button { min-height: 51px; margin-top: 5px; border-radius: 10px; background: var(--yellow); color: #111508; box-shadow: 0 8px 24px rgba(248, 216, 8, .12); }
+.booking-panel .button:hover, .visit-links .button:hover { transform: translateY(-1px); filter: brightness(1.05); }
+.form-note { margin-top: 4px; color: #9eafb6; font-size: 11px; line-height: 1.4; }
+.form-status { margin: 0; }
+
+.rates-panel {
+  grid-column: 1 / -1;
+  grid-row: 3;
+  margin: 0;
+  padding: 25px 28px 22px;
+  border: 1px solid rgba(166, 205, 211, .13);
+  border-radius: 20px;
+  background: rgba(12, 27, 38, .96);
+  box-shadow: 0 22px 62px rgba(0, 0, 0, .21);
+}
+.rates-panel .panel-heading { margin-bottom: 17px; }
+.rates-panel .panel-heading h2 { font-size: 25px; }
+.rates-panel .panel-heading h2 span { color: var(--muted); font-size: 12px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; }
+.rate-table-wrap { overflow-x: auto; border: 1px solid rgba(166, 205, 211, .12); border-radius: 12px; }
+.rate-table { font-size: 15px; }
+.rate-table th, .rate-table td { padding: 12px 16px; border-color: rgba(166, 205, 211, .12); }
+.rate-table thead { color: var(--cyan); background: #142733; font-size: 11px; letter-spacing: .08em; }
+.rate-table thead th { padding-block: 12px; }
+.rate-table tbody th { color: #e6edec; font-weight: 600; }
+.rate-table tbody td { color: var(--yellow); font-size: 16px; font-weight: 700; }
+.rate-table tbody td + td, .rate-table thead th + th { border-left-color: rgba(166, 205, 211, .12); }
+.rate-table .multiplayer small { margin: 3px 0 0; color: #9eafb6; font-size: 12px; line-height: 1.65; }
+.rate-note { align-items: flex-start; margin-top: 14px; padding: 0; border: 0; color: #aabac0; font-size: 12px; }
+.rate-note svg { width: 18px; height: 18px; color: var(--cyan); }
+
+.happy-hours {
+  grid-column: 1 / -1;
+  grid-row: 3;
+  max-width: 100%;
+  min-height: 82px;
+  gap: 18px;
+  margin: 16px 0 0;
+  padding: 15px 20px;
+  border: 1px solid rgba(40, 220, 228, .24);
+  border-radius: 14px;
+  background: rgba(13, 29, 39, .92);
+}
+.megaphone { width: 32px; height: 32px; color: var(--cyan); }
+.happy-copy h2 { color: var(--white); font-size: 19px; }
+.happy-copy p { margin-top: 5px; color: #b8c6ca; font-size: 14px; }
+.happy-copy p strong { color: var(--yellow); }
+.happy-place { min-width: 170px; font-size: 14px; }
+.happy-place svg { width: 25px; color: var(--cyan); }
+.happy-place strong { color: var(--white); font-size: 16px; }
+.happy-divider { height: 38px; border-color: var(--line); }
+.art-caption { grid-column: 1 / -1; grid-row: 4; margin: 9px 1px 0 0; color: #82939b; font-size: 10px; }
+.rates-section { max-width: 1280px; margin: 0 auto; padding: 0 32px 20px; }
+
+.section-shell { max-width: 1280px; padding: 96px 32px 84px; }
+.experience-heading { padding-bottom: 24px; border-color: var(--line); }
+.experience-heading h2, .visit-inner h2 { font-size: clamp(38px, 4.5vw, 58px); letter-spacing: -.04em; text-transform: none; }
+.experience-heading p { color: var(--muted); font-size: 16px; }
+.experience-list { gap: 12px; padding-top: 16px; }
+.experience-item, .experience-item + .experience-item {
+  min-height: 170px;
+  padding: 22px 20px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: linear-gradient(145deg, rgba(18, 37, 49, .8), rgba(10, 23, 32, .55));
+  transition: border-color .2s ease, transform .2s ease, background .2s ease;
+}
+.experience-item:hover { transform: translateY(-3px); border-color: rgba(40, 220, 228, .4); background: #10232f; }
+.experience-number { color: var(--yellow); font-size: 15px; }
+.experience-item h3 { font: 600 21px/1.2 "Chakra Petch", sans-serif; }
+.experience-item p { color: var(--muted); line-height: 1.45; }
+.experience-item > a { width: 28px; height: 28px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; color: var(--cyan); }
+.amenities { justify-content: flex-start; flex-wrap: wrap; gap: 10px; margin-top: 25px; }
+.amenities li { padding: 8px 13px; border: 1px solid var(--line); border-radius: 999px; color: #c0cbce; font-size: 13px; }
+.amenities li::before { width: 5px; height: 5px; margin-right: 8px; background: var(--cyan); }
+
+.gallery-section, .reviews-section { border-color: rgba(166, 205, 211, .1); background: #0a151e; }
+.gallery-inner, .reviews-inner { max-width: 1280px; padding: 78px 32px; }
+.gallery-heading, .reviews-heading { margin-bottom: 26px; }
+.gallery-heading h2, .reviews-heading h2 { font-size: clamp(36px, 4.5vw, 56px); letter-spacing: -.04em; text-transform: none; }
+.section-label { color: var(--cyan); font: 700 11px/1.3 "Chakra Petch", sans-serif; letter-spacing: .14em; }
+.gallery-heading > a, .review-link { color: var(--yellow); font-size: 14px; }
+.photo-gallery { grid-template-columns: 1.2fr 1fr 1fr; gap: 16px; }
+.photo-gallery figure { border: 1px solid rgba(166, 205, 211, .12); border-radius: 15px; background: #101e27; }
+.photo-gallery img { height: clamp(220px, 27vw, 350px); border-radius: 0; filter: saturate(.9); }
+.photo-gallery figcaption { padding: 0 13px 12px; color: #dce5e5; font: 600 13px/1.3 "Chakra Petch", sans-serif; }
+.photo-credit, .review-updated { color: #81929a; font-size: 11px; }
+.rating-summary > strong { font-family: "Chakra Petch", sans-serif; font-size: 48px; }
+.rating-summary .stars, .review-stars { color: var(--yellow); }
+.rating-summary small, .review-quotes figcaption { color: var(--muted); font-size: 12px; }
+.review-quotes { gap: 14px; }
+.review-quotes figure { padding: 18px; border: 1px solid var(--line); border-radius: 14px; background: #101e27; }
+.review-quotes blockquote { color: #e0e7e5; font-size: 16px; line-height: 1.52; }
+
+.visit-section { border-color: rgba(166, 205, 211, .1); background: #0d1a24; }
+.visit-inner { max-width: 1280px; min-height: 360px; padding-inline: 32px; }
+.visit-address { color: #e2e9e8; font-size: 16px; line-height: 1.65; }
+.visit-address span { color: var(--muted); font-size: 13px; }
+.visit-links .button { min-height: 48px; border-radius: 10px; background: var(--yellow); color: #111508; }
+.text-link { color: #dce6e6; text-underline-offset: 5px; }
+.visit-aside { min-height: 220px; border-color: var(--line); border-radius: 18px; background: radial-gradient(ellipse at 50% 42%, rgba(40, 220, 228, .09), transparent 67%), #101f29; }
+.pin-mark svg { color: var(--cyan); }
+.visit-town { color: #d7e1e1; }
+.visit-aside > a { color: var(--yellow); }
+.site-footer { max-width: 1280px; color: #91a1a7; }
+.footer-brand { font: 400 20px/1 "Russo One", sans-serif; }
+.site-footer > div a { color: #d7e0e0; }
+.site-footer small { color: #829198; }
+.mobile-book { background: var(--yellow); border-color: #ffe94a; color: #111508; box-shadow: 0 8px 28px rgba(0,0,0,.42); }
+.mobile-book.is-hidden { visibility: hidden; }
+
+@media (min-width: 1500px) {
+  .hero-content { max-width: 1320px; }
+}
+@media (max-width: 1000px) {
+  .site-header { padding-inline: 22px; }
+  .brand { min-width: 205px; }
+  .header-place { margin-left: auto; }
+  .hero { padding-inline: 28px; }
+  .hero-content { grid-template-columns: minmax(0, .86fr) minmax(390px, 1fr); gap: 0 4%; }
+  .hero h1 { font-size: clamp(47px, 6.2vw, 64px); }
+  .booking-panel { padding: 22px; }
+  .section-shell, .gallery-inner, .reviews-inner, .visit-inner { padding-inline: 28px; }
+}
+@media (max-width: 760px) {
+  html { scroll-padding-top: 72px; }
+  body { background: var(--ink); }
+  .site-header { height: 68px; padding-inline: 15px; gap: 10px; }
+  .brand { min-width: 0; gap: 8px; }
+  .brand-logo { width: 40px; height: 40px; }
+  .brand-word strong { font-size: 22px; }
+  .brand-word small { margin-top: 4px; font-size: 8px; letter-spacing: .2em; }
+  .header-place { height: 32px; margin-left: auto; padding-left: 9px; font-size: 13px; }
+  .header-place svg { width: 17px; }
+  .menu-toggle { width: 40px; height: 40px; margin-left: 0; border-color: rgba(40, 220, 228, .32); border-radius: 10px; }
+  .menu-toggle > span:not(.sr-only) { background: var(--cyan); }
+  .site-nav { top: 68px; padding: 8px 16px 13px; background: rgba(8, 17, 25, .98); border-bottom-color: var(--line); }
+  .site-nav a { min-height: 48px; font-size: 15px; }
+  .site-nav a::after { bottom: 3px; }
+  .hero { padding: 26px 16px 22px; }
+  .hero-art, .hero-shade { height: 430px; }
+  .hero-art { object-position: 58% 35%; }
+  .hero-shade { background: linear-gradient(180deg, rgba(7,13,20,.45), rgba(7,13,20,.58) 35%, var(--ink) 100%); }
+  .hero-content { display: grid; grid-template-columns: 1fr; grid-template-rows: auto; gap: 0; }
+  .hero h1 { grid-column: 1; grid-row: auto; max-width: 500px; margin: 10px 0 0; font-size: clamp(43px, 12vw, 60px); line-height: .96; letter-spacing: -.05em; }
+  .hero h1::before { margin-bottom: 17px; font-size: 10px; letter-spacing: .14em; }
+  .hero-intro { grid-column: 1; grid-row: auto; max-width: 480px; margin: 14px 0 22px; font-size: 15px; line-height: 1.52; }
+  .booking-panel { grid-column: 1; grid-row: auto; margin: 0; padding: 20px 18px; border-radius: 17px; }
+  .panel-heading h2 { font-size: 23px; }
+  .line-icon { width: 24px; height: 24px; }
+  .panel-copy { margin-bottom: 14px; font-size: 13px; }
+  .booking-panel label { margin-top: 4px; font-size: 10px; }
+  .booking-panel select, .booking-panel input { height: 46px; font-size: 14px; }
+  .booking-panel .field-row { grid-template-columns: 1fr 1fr; gap: 9px; }
+  .booking-panel .button { min-height: 50px; font-size: 14px; }
+  .form-note { font-size: 10px; }
+  .rates-section { padding: 0 16px 20px; }
+  .rates-panel { grid-column: 1; grid-row: auto; margin-top: 0; padding: 19px 14px 16px; border-radius: 16px; }
+  .rates-panel .panel-heading { gap: 8px; margin-bottom: 13px; }
+  .rates-panel .panel-heading h2 { font-size: 19px; }
+  .rates-panel .panel-heading h2 span { font-size: 9px; }
+  .rate-table { width: 100%; min-width: 0; table-layout: fixed; font-size: 11px; }
+  .rate-table th:first-child { width: 50%; }
+  .rate-table th:nth-child(2), .rate-table th:nth-child(3) { width: 25%; }
+  .rate-table th, .rate-table td { padding: 8px 6px; overflow-wrap: anywhere; }
+  .rate-table thead th { white-space: normal; }
+  .rate-table tbody th { font-size: 12px; }
+  .rate-table tbody td { font-size: 13px; }
+  .rate-table .multiplayer small { font-size: 11px; }
+  .rate-note { font-size: 11px; }
+  .rate-note svg { width: 16px; height: 16px; }
+  .happy-hours { grid-column: 1; grid-row: auto; grid-template-columns: 28px 1fr; gap: 6px 10px; margin-top: 14px; padding: 13px; border-radius: 13px; }
+  .megaphone { width: 27px; height: 27px; }
+  .happy-copy h2 { font-size: 16px; }
+  .happy-copy p { display: grid; gap: 2px; font-size: 12px; }
+  .happy-copy p span { padding: 0; border: 0; }
+  .happy-place { grid-column: 2; min-width: 0; margin-top: 5px; padding-top: 8px; border-top: 1px solid var(--line); font-size: 12px; }
+  .happy-place svg { width: 21px; }
+  .happy-place strong { font-size: 14px; }
+  .happy-divider { display: none; }
+  .art-caption { grid-column: 1; grid-row: auto; text-align: left; }
+  .section-shell { padding: 63px 18px 55px; }
+  .experience-heading h2, .visit-inner h2 { font-size: 40px; }
+  .experience-heading p { font-size: 14px; line-height: 1.5; }
+  .experience-list { gap: 9px; padding-top: 14px; }
+  .experience-item, .experience-item + .experience-item { min-height: 0; padding: 16px 14px; border-radius: 13px; }
+  .experience-item h3 { margin-bottom: 4px; font-size: 18px; }
+  .experience-item p { font-size: 13px; }
+  .amenities { display: flex; gap: 8px; margin-top: 18px; }
+  .amenities li { padding: 7px 10px; font-size: 11px; }
+  .gallery-inner, .reviews-inner { padding: 55px 18px; }
+  .gallery-heading, .reviews-heading { gap: 12px; margin-bottom: 18px; }
+  .gallery-heading h2, .reviews-heading h2 { font-size: 36px; }
+  .gallery-heading > a, .review-link { font-size: 13px; }
+  .photo-gallery { grid-template-columns: 1fr; gap: 12px; }
+  .photo-gallery figure { display: grid; grid-template-columns: 42% 1fr; align-items: center; }
+  .photo-gallery img { height: 120px; aspect-ratio: auto; object-position: center; }
+  .photo-gallery figcaption { margin: 0; padding: 12px; font-size: 12px; }
+  .review-quotes { grid-template-columns: 1fr; gap: 9px; }
+  .review-quotes figure { padding: 15px; }
+  .review-quotes blockquote { margin: 8px 0; font-size: 15px; }
+  .rating-summary > strong { font-size: 38px; }
+  .visit-inner { min-height: 0; padding: 47px 18px; }
+  .visit-address { margin-top: 14px; font-size: 14px; }
+  .visit-links { gap: 13px; }
+  .visit-links .button { min-width: 150px; font-size: 14px; }
+  .text-link { font-size: 13px; }
+  .visit-aside { min-height: 160px; margin-top: 22px; }
+  .site-footer { padding: 18px 18px calc(88px + env(safe-area-inset-bottom)); }
+  .mobile-book { right: 12px; bottom: calc(10px + env(safe-area-inset-bottom)); left: 12px; min-height: 52px; }
+}
+@media (max-width: 390px) {
+  .site-header { padding-inline: 11px; gap: 7px; }
+  .brand-logo { width: 36px; height: 36px; }
+  .brand-word strong { font-size: 20px; }
+  .header-place { font-size: 12px; }
+  .menu-toggle { width: 37px; height: 37px; }
+  .hero { padding-inline: 12px; }
+  .hero h1 { font-size: 42px; }
+  .booking-panel { padding-inline: 14px; }
+  .booking-panel .field-row { grid-template-columns: 1fr; }
+  .rates-panel .panel-heading h2 { font-size: 17px; }
+  .rates-panel .panel-heading h2 span { font-size: 8px; }
+  .photo-gallery img { height: 104px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .experience-item, .button, .photo-gallery img, .mobile-book { transition: none !important; }
+}

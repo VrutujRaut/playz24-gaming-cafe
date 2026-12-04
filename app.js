@@ -72,10 +72,13 @@ if (mobileBook && bookingSubmit) {
   const syncMobileBook = () => {
     const submitBounds = bookingSubmit.getBoundingClientRect();
     const mobileBounds = mobileBook.getBoundingClientRect();
+    const bookingBounds = document.querySelector('.booking-panel')?.getBoundingClientRect();
     const rateBounds = rateTable?.getBoundingClientRect();
     const submitVisible = submitBounds.bottom > 0 && submitBounds.top < window.innerHeight;
+    const bookingVisible = bookingBounds && bookingBounds.bottom > 72 && bookingBounds.top < window.innerHeight - 16;
     const ratesObscured = rateBounds && rateBounds.bottom > mobileBounds.top && rateBounds.top < mobileBounds.bottom;
-    mobileBook.classList.toggle('is-hidden', submitVisible || ratesObscured);
+    const hideForBooking = window.innerWidth <= 760 && bookingVisible;
+    mobileBook.classList.toggle('is-hidden', hideForBooking || submitVisible || ratesObscured);
   };
   window.addEventListener('scroll', syncMobileBook, { passive: true });
   window.addEventListener('resize', syncMobileBook);
