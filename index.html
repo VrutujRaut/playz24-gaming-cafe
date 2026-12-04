@@ -96,10 +96,42 @@
 
     <section class="experience section-shell" id="experience" aria-labelledby="experience-title">
       <div class="experience-heading"><h2 id="experience-title">Pick your play.</h2><p>Settle in for a quick match or make an afternoon of it. Find your setup at Playz24.</p></div>
-      <div class="experience-list">
-        <article class="experience-item"><span class="experience-number">01</span><div><h3>PS5 sessions</h3><p>Go solo or bring your crew for multiplayer.</p></div><a href="#rates" aria-label="See PS5 rates">↗</a></article>
-        <article class="experience-item"><span class="experience-number">02</span><div><h3>Racing cockpit</h3><p>Take the wheel and race from the cockpit setup.</p></div><a href="#rates" aria-label="See racing rates">↗</a></article>
-        <article class="experience-item"><span class="experience-number">03</span><div><h3>Pool table</h3><p>Change the pace with a game of pool.</p></div><a href="#rates" aria-label="See pool rates">↗</a></article>
+      <div class="play-carousel" role="region" aria-roledescription="carousel" aria-label="Choose a Playz24 experience">
+        <div class="play-carousel-toolbar">
+          <span class="play-carousel-count" aria-hidden="true">01 / 03</span>
+          <div class="play-carousel-controls">
+            <button class="play-carousel-control" type="button" data-play-previous aria-controls="play-track" aria-label="Previous play option" disabled><span class="slide-chevron slide-chevron--back" aria-hidden="true"></span></button>
+            <button class="play-carousel-control" type="button" data-play-next aria-controls="play-track" aria-label="Next play option"><span class="slide-chevron" aria-hidden="true"></span></button>
+          </div>
+        </div>
+        <div class="experience-viewport">
+          <div class="experience-list" id="play-track">
+            <article class="experience-item is-active" role="group" aria-roledescription="slide" aria-label="PS5 sessions">
+              <div class="experience-scene">
+                <img src="assets/photos/playz24-3.jpg" alt="Players at Playz24's gaming setup" loading="lazy">
+                <span class="play-symbol play-symbol--controller" aria-hidden="true"><span class="controller-cross"><i></i><i></i></span><span class="controller-buttons"><i></i><i></i><i></i><i></i></span><i class="controller-stick controller-stick--left"></i><i class="controller-stick controller-stick--right"></i></span>
+                <span class="experience-scene-tag">Play together</span>
+              </div>
+              <div class="experience-copy"><p class="experience-label">At the console</p><h3>PS5 sessions</h3><p>Go solo or bring your crew for multiplayer.</p><a class="experience-link" href="#rates">See PS5 rates <span class="link-chevron" aria-hidden="true"></span></a></div>
+            </article>
+            <article class="experience-item" role="group" aria-roledescription="slide" aria-label="Racing cockpit">
+              <div class="experience-scene">
+                <img src="assets/photos/playz24-racing-cockpit.jpg" alt="A visitor driving Playz24's racing-wheel cockpit" loading="lazy">
+                <span class="play-symbol play-symbol--wheel" aria-hidden="true"><i class="wheel-spoke wheel-spoke--left"></i><i class="wheel-spoke wheel-spoke--right"></i><i class="wheel-spoke wheel-spoke--bottom"></i><i class="wheel-hub"></i></span>
+                <span class="experience-scene-tag">Take the wheel</span>
+              </div>
+              <div class="experience-copy"><p class="experience-label">On the racing rig</p><h3>Racing cockpit</h3><p>Take the wheel and race from the cockpit setup.</p><a class="experience-link" href="#rates">See racing rates <span class="link-chevron" aria-hidden="true"></span></a></div>
+            </article>
+            <article class="experience-item" role="group" aria-roledescription="slide" aria-label="Pool table">
+              <div class="experience-scene experience-scene--pool" aria-hidden="true">
+                <div class="pool-table-art"><i class="pool-pocket pool-pocket--one"></i><i class="pool-pocket pool-pocket--two"></i><i class="pool-pocket pool-pocket--three"></i><i class="pool-pocket pool-pocket--four"></i><i class="pool-pocket pool-pocket--five"></i><i class="pool-pocket pool-pocket--six"></i><i class="pool-ball pool-ball--eight">8</i><i class="pool-ball pool-ball--white"></i><i class="pool-ball pool-ball--yellow"></i><i class="pool-cue"></i></div>
+                <span class="experience-scene-tag">Set up the next shot</span>
+              </div>
+              <div class="experience-copy"><p class="experience-label">Around the table</p><h3>Pool table</h3><p>Change the pace with a game of pool.</p><a class="experience-link" href="#rates">See pool rates <span class="link-chevron" aria-hidden="true"></span></a></div>
+            </article>
+          </div>
+        </div>
+        <div class="play-carousel-footer"><div class="play-carousel-dots" role="group" aria-label="Choose a play option"><button type="button" class="play-carousel-dot is-active" data-play-slide="0" aria-label="Show PS5 sessions" aria-current="true"></button><button type="button" class="play-carousel-dot" data-play-slide="1" aria-label="Show racing cockpit"></button><button type="button" class="play-carousel-dot" data-play-slide="2" aria-label="Show pool table"></button></div><span class="play-carousel-hint">Swipe to explore</span></div>
       </div>
       <ul class="amenities" aria-label="Cafe amenities"><li>Air conditioned</li><li>High-speed Wi-Fi</li><li>Snacks &amp; cold drinks</li><li>Premium seating</li></ul>
     </section>
@@ -117,7 +149,7 @@
 
   <footer class="site-footer"><a class="footer-brand" href="#home">PLAYZ<span>24</span></a><span>Playz24 Gaming Cafe · Boisar</span><div><a href="https://www.instagram.com/playz24gamingcafe/" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a href="https://wa.me/919699556578" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a></div><small>Venue photos from Playz24’s Google Maps and Instagram listings. Setup availability and current rates are confirmed by the cafe team.</small></footer>
   <a class="mobile-book" href="#booking">Enquire on WhatsApp <span aria-hidden="true">→</span></a>
-  <script src="app.js?v=20261204-mobile-cta" defer></script>
+  <script src="app.js?v=20261204-play-carousel" defer></script>
 </body>
 </html>
 

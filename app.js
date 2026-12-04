@@ -66,6 +66,57 @@ navToggle?.addEventListener('click', () => {
   siteNav?.classList.toggle('open', !isOpen);
 });
 
+const playTrack = document.querySelector('#play-track');
+if (playTrack) {
+  const playSlides = [...playTrack.querySelectorAll('.experience-item')];
+  const playDots = [...document.querySelectorAll('[data-play-slide]')];
+  const playCount = document.querySelector('.play-carousel-count');
+  const previousPlay = document.querySelector('[data-play-previous]');
+  const nextPlay = document.querySelector('[data-play-next]');
+  let activePlayIndex = 0;
+  let playScrollFrame = 0;
+
+  const syncPlayCarousel = () => {
+    playScrollFrame = 0;
+    const center = playTrack.scrollLeft + playTrack.clientWidth / 2;
+    activePlayIndex = playSlides.reduce((nearest, slide, index) => {
+      const slideCenter = slide.offsetLeft + slide.offsetWidth / 2;
+      const nearestCenter = playSlides[nearest].offsetLeft + playSlides[nearest].offsetWidth / 2;
+      return Math.abs(slideCenter - center) < Math.abs(nearestCenter - center) ? index : nearest;
+    }, 0);
+
+    playSlides.forEach((slide, index) => slide.classList.toggle('is-active', index === activePlayIndex));
+    playDots.forEach((dot, index) => {
+      if (index === activePlayIndex) dot.setAttribute('aria-current', 'true');
+      else dot.removeAttribute('aria-current');
+      dot.classList.toggle('is-active', index === activePlayIndex);
+    });
+    if (playCount) playCount.textContent = `${String(activePlayIndex + 1).padStart(2, '0')} / ${String(playSlides.length).padStart(2, '0')}`;
+    if (previousPlay) previousPlay.disabled = activePlayIndex === 0;
+    if (nextPlay) nextPlay.disabled = activePlayIndex === playSlides.length - 1;
+  };
+
+  const schedulePlaySync = () => {
+    if (!playScrollFrame) playScrollFrame = window.requestAnimationFrame(syncPlayCarousel);
+  };
+
+  const goToPlaySlide = (index) => {
+    const slide = playSlides[index];
+    if (!slide) return;
+    const target = slide.offsetLeft - (playTrack.clientWidth - slide.offsetWidth) / 2;
+    const maxScroll = playTrack.scrollWidth - playTrack.clientWidth;
+    const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+    playTrack.scrollTo({ left: Math.max(0, Math.min(maxScroll, target)), behavior });
+  };
+
+  previousPlay?.addEventListener('click', () => goToPlaySlide(activePlayIndex - 1));
+  nextPlay?.addEventListener('click', () => goToPlaySlide(activePlayIndex + 1));
+  playDots.forEach((dot) => dot.addEventListener('click', () => goToPlaySlide(Number(dot.dataset.playSlide))));
+  playTrack.addEventListener('scroll', schedulePlaySync, { passive: true });
+  window.addEventListener('resize', schedulePlaySync);
+  syncPlayCarousel();
+}
+
 const bookingSubmit = bookingForm?.querySelector('button[type="submit"]');
 const rateTable = document.querySelector('.rate-table-wrap');
 if (mobileBook && bookingSubmit) {
