@@ -172,6 +172,8 @@ body {
 .happy-place strong { color: var(--white); font-size: 16px; }
 .happy-divider { height: 38px; border-color: var(--line); }
 .art-caption { grid-column: 1 / -1; grid-row: 4; margin: 9px 1px 0 0; color: #82939b; font-size: 10px; }
+.art-caption a { display: inline-flex; align-items: center; gap: 5px; margin-left: 5px; }
+.art-caption .brand-icon { width: 15px; height: 15px; }
 .rates-section { max-width: 1280px; margin: 0 auto; padding: 0 32px 20px; }
 
 .section-shell { max-width: 1280px; padding: 96px 32px 84px; }
@@ -291,6 +293,12 @@ body {
 .footer-brand { font: 400 20px/1 "Russo One", sans-serif; }
 .site-footer > div a { color: #d7e0e0; }
 .site-footer small { color: #829198; }
+.brand-icon-library { position: absolute; width: 0; height: 0; overflow: hidden; }
+.brand-icon { width: 19px; height: 19px; display: inline-block; flex: none; fill: currentColor; stroke: none; vertical-align: -.2em; }
+.brand-icon--instagram { color: #e65b70; }
+.brand-icon--whatsapp { color: #25d366; }
+.booking-panel .button .brand-icon--whatsapp { width: 28px; height: 28px; fill: currentColor; stroke: none; stroke-width: 0; }
+.social-icon-link { display: inline-flex; align-items: center; gap: 7px; }
 .mobile-book { background: var(--yellow); border-color: #ffe94a; color: #111508; box-shadow: 0 8px 28px rgba(0,0,0,.42); }
 .mobile-book.is-hidden { visibility: hidden; }
 
@@ -421,3 +429,69 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .experience-item, .play-carousel-control, .play-carousel-dot, .button, .photo-gallery img, .mobile-book { transition: none !important; }
 }
+
+/* Loyalty concept preview: browser-local points, with sample rewards clearly marked. */
+.loyalty-section { border-block: 1px solid rgba(166,205,211,.1); background: #0a151e; }
+.loyalty-inner { max-width: 1280px; margin: 0 auto; padding: 78px 32px 82px; }
+.loyalty-heading { max-width: 720px; margin-bottom: 28px; }
+.loyalty-heading h2 { margin: 0; color: var(--white); font: 600 clamp(36px,4.5vw,56px)/1.05 "Chakra Petch",sans-serif; letter-spacing: -.035em; }
+.loyalty-heading p { max-width: 62ch; margin: 13px 0 0; color: #b6c5c9; font-size: 16px; line-height: 1.55; }
+.loyalty-layout { display: grid; grid-template-columns: minmax(0,.92fr) minmax(0,1.08fr); align-items: stretch; gap: clamp(24px,5vw,66px); }
+.loyalty-pass { min-width: 0; padding: 24px; border: 1px solid rgba(40,220,228,.3); border-radius: 16px; background: #10232d; }
+.loyalty-pass-top, .loyalty-pass-main, .loyalty-progress-copy, .loyalty-rewards-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.loyalty-mark { width: 48px; height: 48px; display: grid; place-items: center; border: 1px solid var(--cyan); border-radius: 50%; color: var(--white); font: 700 19px/1 "Chakra Petch",sans-serif; letter-spacing: -.1em; }
+.loyalty-mark span { color: var(--yellow); }
+.loyalty-preview-label { padding: 6px 9px; border: 1px solid rgba(248,216,8,.36); border-radius: 999px; color: #f8e75d; font: 700 10px/1 "Chakra Petch",sans-serif; letter-spacing: .08em; }
+.loyalty-pass-main { align-items: flex-end; margin-top: 32px; }
+.loyalty-overline { margin: 0 0 7px; color: var(--cyan); font: 700 11px/1.2 "Chakra Petch",sans-serif; letter-spacing: .1em; text-transform: uppercase; }
+.loyalty-pass-main h3 { max-width: 15ch; margin: 0; color: var(--white); font: 600 clamp(22px,2.8vw,32px)/1.12 "Chakra Petch",sans-serif; letter-spacing: -.025em; }
+.loyalty-balance { display: flex; align-items: baseline; gap: 7px; flex-shrink: 0; color: #d8e3e3; }
+.loyalty-balance strong { color: var(--yellow); font: 700 clamp(40px,5vw,60px)/.95 "Chakra Petch",sans-serif; font-variant-numeric: tabular-nums; }
+.loyalty-balance span { font-size: 12px; }
+.loyalty-progress-copy { margin-top: 28px; color: #bdcacf; font-size: 12px; }
+.loyalty-progress-copy b { color: var(--white); font-variant-numeric: tabular-nums; }
+.loyalty-progress { height: 8px; margin-top: 10px; overflow: hidden; border-radius: 999px; background: #263b44; }
+.loyalty-progress > span { width: 0; height: 100%; display: block; border-radius: inherit; background: var(--cyan); transition: width .2s ease-out; }
+.loyalty-actions { display: flex; align-items: center; gap: 18px; margin-top: 24px; }
+.loyalty-actions .button { min-height: 46px; padding: 0 15px; border: 0; border-radius: 9px; background: var(--yellow); color: #111508; font-size: 13px; font-weight: 700; cursor: pointer; }
+.loyalty-actions .button span { margin-left: 6px; font-size: 11px; }
+.loyalty-reset { min-height: 44px; padding: 0; border: 0; background: transparent; color: #bbc9cd; font-size: 12px; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.loyalty-rewards { display: flex; flex-direction: column; justify-content: center; min-width: 0; }
+.loyalty-rewards-heading { padding-bottom: 13px; border-bottom: 1px solid var(--line); }
+.loyalty-rewards-heading h3 { margin: 0; color: var(--white); font: 600 21px/1.2 "Chakra Petch",sans-serif; }
+.loyalty-rewards-heading > span { color: #aab9be; font-size: 11px; }
+.loyalty-reward { display: grid; grid-template-columns: 44px minmax(0,1fr) auto auto; align-items: center; gap: 12px; min-height: 88px; padding: 13px 0; border-bottom: 1px solid rgba(166,205,211,.12); }
+.reward-seal { width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid rgba(40,220,228,.5); border-radius: 50%; color: var(--cyan); font: 700 9px/1 "Chakra Petch",sans-serif; letter-spacing: .03em; }
+.reward-seal--race { border-color: rgba(248,216,8,.55); color: var(--yellow); }
+.reward-copy { min-width: 0; }
+.reward-copy h4 { margin: 0; color: #edf2ef; font: 600 16px/1.2 "Chakra Petch",sans-serif; }
+.reward-copy p { margin: 4px 0 0; color: #aab9be; font-size: 12px; line-height: 1.35; }
+.reward-cost { color: #e6d84d; font: 700 12px/1 "Chakra Petch",sans-serif; white-space: nowrap; }
+.reward-claim { min-width: 78px; min-height: 36px; padding: 0 9px; border: 1px solid rgba(40,220,228,.4); border-radius: 8px; background: #10232d; color: #e8f0ed; font-size: 11px; font-weight: 700; cursor: pointer; }
+.reward-claim:hover:not(:disabled) { background: #173541; border-color: var(--cyan); }
+.reward-claim:disabled { border-color: rgba(166,205,211,.12); color: #7f9299; cursor: not-allowed; }
+.loyalty-note { margin: 14px 0 0; color: #8fa3aa; font-size: 11px; line-height: 1.45; }
+.loyalty-status { min-height: 20px; margin: 12px 0 0; color: var(--cyan); font-size: 12px; }
+
+@media (max-width: 760px) {
+  .loyalty-inner { padding: 56px 18px 60px; }
+  .loyalty-heading { margin-bottom: 21px; }
+  .loyalty-heading h2 { font-size: 38px; }
+  .loyalty-heading p { font-size: 14px; }
+  .loyalty-layout { grid-template-columns: 1fr; gap: 26px; }
+  .loyalty-pass { padding: 19px 16px; }
+  .loyalty-pass-main { margin-top: 25px; }
+  .loyalty-pass-main h3 { font-size: 25px; }
+  .loyalty-balance strong { font-size: 44px; }
+  .loyalty-progress-copy { margin-top: 23px; font-size: 11px; }
+  .loyalty-actions { gap: 13px; }
+  .loyalty-actions .button { min-height: 46px; padding-inline: 12px; font-size: 12px; }
+  .loyalty-actions .button span { font-size: 10px; }
+  .loyalty-rewards-heading h3 { font-size: 20px; }
+  .loyalty-reward { grid-template-columns: 40px minmax(0,1fr) auto; gap: 10px; }
+  .reward-seal { width: 36px; height: 36px; }
+  .reward-cost { grid-column: 2; grid-row: 2; align-self: start; margin-top: -8px; }
+  .reward-claim { grid-column: 3; grid-row: 1 / span 2; }
+}
+
+@media (prefers-reduced-motion: reduce) { .loyalty-progress > span { transition: none; } }
