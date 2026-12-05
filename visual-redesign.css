@@ -315,8 +315,18 @@ body {
   .booking-panel { padding: 22px; }
   .section-shell, .gallery-inner, .reviews-inner, .visit-inner { padding-inline: 28px; }
 }
-@media (max-width: 760px) {
-  html { scroll-padding-top: 72px; }
+@media (max-width: 760px), (max-device-width: 760px) {
+  html { scroll-padding-top: 68px; scroll-snap-type: y mandatory; }
+  main > section {
+    height: calc(100vh - 68px);
+    height: calc(100svh - 68px);
+    overflow-y: auto;
+    scroll-margin-top: 68px;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(40, 220, 228, .42) transparent;
+  }
   body { background: var(--ink); }
   .site-header { height: 68px; padding-inline: 15px; gap: 10px; }
   .brand { min-width: 0; gap: 8px; }
@@ -411,6 +421,7 @@ body {
   .visit-aside { min-height: 160px; margin-top: 22px; }
   .site-footer { padding: 18px 18px calc(88px + env(safe-area-inset-bottom)); }
   .mobile-book { right: 12px; bottom: calc(10px + env(safe-area-inset-bottom)); left: 12px; min-height: 52px; }
+  main > section[class] { overflow-y: auto; }
 }
 @media (max-width: 390px) {
   .site-header { padding-inline: 11px; gap: 7px; }
@@ -428,6 +439,10 @@ body {
 }
 @media (prefers-reduced-motion: reduce) {
   .experience-item, .play-carousel-control, .play-carousel-dot, .button, .photo-gallery img, .mobile-book { transition: none !important; }
+}
+
+@media (max-width: 760px) and (prefers-reduced-motion: reduce), (max-device-width: 760px) and (prefers-reduced-motion: reduce) {
+  html { scroll-snap-type: y proximity; }
 }
 
 /* Loyalty concept preview: browser-local points, with sample rewards clearly marked. */
