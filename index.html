@@ -62,11 +62,12 @@
                 <div><label for="date">Preferred day</label><input id="date" name="date" type="date" required></div>
                 <div><label for="time">Preferred time</label><select id="time" name="time" required><option value="" selected disabled>Choose a time</option></select></div>
               </div>
-              <div id="duration-field"><label for="duration">Session length</label><select id="duration" name="duration" required><option value="" selected disabled>Choose a duration</option><option value="30 minutes">30 minutes</option><option value="1 hour">1 hour</option></select></div>
+              <div id="duration-field"><label for="duration">Session length</label><select id="duration" name="duration" required><option value="" selected disabled>Choose a duration</option><option value="30 minutes">30 minutes</option><option value="1 hour">1 hour</option><option value="1 hour 30 minutes">1 hour 30 minutes</option><option value="2 hours">2 hours</option><option value="2 hours 30 minutes">2 hours 30 minutes</option><option value="3 hours">3 hours</option></select></div>
               <label for="players">Number of players</label>
               <select id="players" name="players" required><option value="" selected disabled>Select players</option><option>1 player</option><option>2 players</option><option>3 players</option><option>4 players</option></select>
+              <p id="players-hint" class="form-note" hidden></p>
               <button class="button button-yellow" type="submit"><svg class="brand-icon brand-icon--whatsapp" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#brand-whatsapp"/></svg>Continue in WhatsApp <span aria-hidden="true">→</span></button>
-              <p class="form-note">This sends an enquiry, not a confirmed booking. The cafe team will confirm availability with you on WhatsApp.</p>
+              <p class="form-note">This is an enquiry, not a confirmed booking. The cafe team will confirm availability and current rates on WhatsApp, especially for sessions over 1 hour.</p>
               <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
             </form>
           </section>

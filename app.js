@@ -6,6 +6,8 @@ const siteNav = document.querySelector('#site-nav');
 const setupSelect = document.querySelector('#setup');
 const durationField = document.querySelector('#duration-field');
 const durationSelect = document.querySelector('#duration');
+const playersSelect = document.querySelector('#players');
+const playersHint = document.querySelector('#players-hint');
 const mobileBook = document.querySelector('.mobile-book');
 
 function syncSessionDuration() {
@@ -17,8 +19,36 @@ function syncSessionDuration() {
   }
 }
 
-setupSelect?.addEventListener('change', syncSessionDuration);
-syncSessionDuration();
+function syncPlayerOptions() {
+  if (!setupSelect || !playersSelect) return;
+
+  const setup = setupSelect.value;
+  const singlePlayer = setup === 'PS5 – Solo (1 Player)' || setup === 'Racing Cockpit (Racing Wheel)';
+  const multiplayer = setup === 'PS5 – Multiplayer';
+  const options = singlePlayer ? ['1 player'] : multiplayer
+    ? ['2 players', '3 players', '4 players']
+    : ['1 player', '2 players', '3 players', '4 players'];
+  const previousValue = playersSelect.value;
+
+  playersSelect.replaceChildren(new Option('Select players', ''));
+  options.forEach((playerCount) => playersSelect.add(new Option(playerCount, playerCount)));
+  playersSelect.value = singlePlayer ? '1 player' : options.includes(previousValue) ? previousValue : '';
+
+  if (playersHint) {
+    playersHint.hidden = !singlePlayer && !multiplayer;
+    playersHint.textContent = singlePlayer
+      ? 'This setup is for one player.'
+      : 'Choose 2–4 players for this multiplayer setup.';
+  }
+}
+
+function syncBookingOptions() {
+  syncSessionDuration();
+  syncPlayerOptions();
+}
+
+setupSelect?.addEventListener('change', syncBookingOptions);
+syncBookingOptions();
 
 if (bookingDate) {
   const today = new Date();
